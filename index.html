@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>YouTube Player</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+    #player-wrap {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div id="player-wrap">
+    <iframe
+      id="yt"
+      allow="autoplay; fullscreen; encrypted-media"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <script>
+    function extractId(input) {
+      try {
+        const d = decodeURIComponent(input);
+        const s = d.match(/youtu\.be\/([^?&]+)/);
+        if (s) return s[1];
+        const l = d.match(/[?&]v=([^?&]+)/);
+        if (l) return l[1];
+        const e = d.match(/embed\/([^?&]+)/);
+        if (e) return e[1];
+        return d.trim();
+      } catch(e) { return input; }
+    }
+
+    const p = new URLSearchParams(window.location.search);
+    const id = extractId(p.get('url') || p.get('id') || '');
+
+    if (id) {
+      document.getElementById('yt').src =
+        `https://www.youtube.com/embed/${id}?modestbranding=1&rel=0&playsinline=1`;
+    }
+  </script>
+</body>
+</html>
